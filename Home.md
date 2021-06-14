@@ -1,0 +1,178 @@
+## 1. 数据库
+
+### 1.1 数据库准备
+
+#### 1.1.1 创建数据库
+
+```sql
+CREATE DATABASE uvm;
+```
+
+#### 1.1.2 创建数据库表
+
+* 商家表（`business`）
+
+```sql
+USE uvm;
+CREATE TABLE business (
+	id BIGINT NOT NULL COMMENT "商家id" AUTO_INCREMENT,
+	`name` VARCHAR(50) NOT NULL COMMENT "商家名称",
+	`info` TEXT NULL COMMENT "商家信息",
+	`register_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+	PRIMARY KEY (id)
+);
+```
+
+* 用户表 (`user`)
+
+```sql
+USE uvm;
+CREATE TABLE `user` (
+	`id` BIGINT NOT NULL COMMENT "用户id" AUTO_INCREMENT,
+	`name` VARCHAR(50) NOT NULL COMMENT "昵称",
+	`deal_times` INT NOT NULL DEFAULT 0 COMMENT "交易次数",
+	`business_id` BIGINT NOT NULL COMMENT "所属商家id",
+	`last_deal_time` DATETIME ON UPDATE CURRENT_TIMESTAMP COMMENT '最后交易时间',
+	PRIMARY KEY (id)
+);
+```
+
+* 售货柜 (`machine`)
+
+```sql
+USE uvm;
+CREATE TABLE `machine` (
+	`id` BIGINT NOT NULL COMMENT "售货机id" AUTO_INCREMENT,
+	`business_id` BIGINT NOT NULL COMMENT "所属商家id",
+	`location` VARCHAR(100) NOT NULL COMMENT "地理位置",
+	`product_categories` VARCHAR(2000) NOT NULL COMMENT "商品种类",
+	`model_id` BIGINT NOT NULL COMMENT "识别模型id",
+	PRIMARY KEY (id)
+);
+```
+
+* 模型 (`model`)
+
+```sql
+USE uvm;
+CREATE TABLE `model` (
+	`id` BIGINT NOT NULL COMMENT "模型id" AUTO_INCREMENT,
+	`name` VARCHAR(100) NOT NULL COMMENT "模型名称",
+	`url` VARCHAR(150) NOT NULL COMMENT "模型路径",
+	`product_categories` VARCHAR(2000) NOT NULL COMMENT "识别的商品种类",
+	`update_time` DATETIME ON UPDATE CURRENT_TIMESTAMP COMMENT "更新时间",
+	PRIMARY KEY (id)
+);
+```
+
+* 商品 (`product`)
+
+```sql
+USE uvm;
+CREATE TABLE `product` (
+	`id` BIGINT NOT NULL COMMENT "商品id" AUTO_INCREMENT,
+    `business_id` BIGINT NOT NULL COMMENT "所属商家id",
+	`name` VARCHAR(100) NOT NULL COMMENT "商品名称",
+	`info` VARCHAR(150) NOT NULL COMMENT "商品信息",
+	`number` INT NOT NULL COMMENT "商品数量",
+	`update_time` DATETIME ON UPDATE CURRENT_TIMESTAMP COMMENT "最后更新时间",
+	PRIMARY KEY (id)
+);
+```
+
+* 订单 (`order`)
+
+```sql
+USE uvm;
+CREATE TABLE `order` (
+	`id` BIGINT NOT NULL COMMENT "订单id" AUTO_INCREMENT,
+	`user_id` BIGINT NOT NULL COMMENT "用户id",
+	`business_id` BIGINT NOT NULL COMMENT "商家id",
+	`machine_id` BIGINT NOT NULL COMMENT "售货机id",
+	`order_number` VARCHAR(50) NOT NULL COMMENT "交易单号",
+	`status` VARCHAR(10) NOT NULL COMMENT "交易状态",
+	`product_and_number` VARCHAR(1000) NOT NULL COMMENT "交易的商品及其数量",
+	`price` INT NOT NULL DEFAULT 0 COMMENT "金额",
+	`created_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT "下单时间",
+	PRIMARY KEY (id)
+);
+```
+
+## 2. 后端接口
+
+- 请求成功的响应：
+
+```json
+{
+	"message": "success",
+	"data": data
+}
+```
+
+- 请求失败的响应：
+
+```json
+{	"message": error}
+```
+
+### 2.1 用户端(`/user`)
+
+#### 2.1.1 登录
+
+#### 2.1.2 扫码
+
+#### 2.1.3 购物车
+
+#### 2.1.4 支付
+
+#### 2.1.5  查询
+
+### 2.2 商家端(`/business`)
+
+#### 2.2.1 登录
+
+##### 2.2.1.1 增加商家(`/add`)
+
+POST
+
+- 参数: 
+
+```json
+{    "name": string,    "info": string}
+```
+
+- 返回值
+
+```json
+{    "message": "success",    "data": {        "code": 1,        "message": "增加成功",        "id": uint    }}
+```
+
+##### 2.2.1.2 根据 Id 查询商家(`getById`)
+
+GET
+
+- 参数：
+
+```
+{    "id": uint}
+```
+
+- 返回值：
+
+```json
+{	"message": "success",	"data": {		"name": string,		"info": string,		"register time": time.Time,	}}
+```
+
+#### 2.2.2 上货
+
+#### 2.2.3 商品管理
+
+#### 2.2.4 售货柜管理
+
+#### 2.2.5 统计信息
+
+### 2.3 服务提供商
+
+#### 2.3.1 模型
+
+#### 2.3.2 统计信息
