@@ -388,6 +388,30 @@ GET
 
 ##### 2.2.3.4 根据商品英文名称查询商品(`/getInfoByEN`)
 
+GET
+
+- 参数
+
+query string
+
+```json
+{
+    EnglishName: string
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "根据英文名查找商品成功",
+        "product": Product
+    }
+}
+```
+
 #### 2.2.4 售货柜管理
 
 #### 2.2.5 统计信息
