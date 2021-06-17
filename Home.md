@@ -119,6 +119,60 @@ CREATE TABLE `order` (
 
 #### 2.1.1 登录
 
+#### 2.1.1 登录
+
+##### 2.1.1.1 用户登录授权(`/wxLogin`)
+
+POST
+
+- 参数：
+
+```json
+{
+    "code": string,
+    "avatarUrl": string, 
+    "nickName": string  
+}
+```
+
+- 返回值：
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "登录成功",
+        "id": uint
+    }
+}
+```
+
+##### 2.1.1.2 获取用户基本信息(`/getUserInfo`)
+
+GET
+
+- 参数：
+
+```json
+{
+	"userId": uint
+}
+```
+
+- 返回值：
+
+```json
+{
+    "message": "success",
+    "data": {
+        "code": 1,
+        "message": "读取用户基本信息成功",
+        "avatarUrl": string,
+		"nickName": string,
+	 }
+}
+```
+
 #### 2.1.2 扫码
 
 #### 2.1.3 购物车
@@ -127,9 +181,9 @@ CREATE TABLE `order` (
 
 #### 2.1.5  查询
 
-### 2.2 商家端(`/business`)
+### 2.2 商家端
 
-#### 2.2.1 登录
+#### 2.2.1 登录(`/business`)
 
 ##### 2.2.1.1 增加商家(`/add`)
 
@@ -153,19 +207,186 @@ GET
 
 - 参数：
 
-```
-{    "id": uint}
+```json
+{   
+    "id": uint
+}
 ```
 
 - 返回值：
 
 ```json
-{	"message": "success",	"data": {		"name": string,		"info": string,		"register time": time.Time,	}}
+{	
+    "message": "success",	
+    "data": {		
+        "name": string,		
+        "info": string,		
+        "register time": time.Time,	
+        "product list": []Product
+    }
+}
 ```
 
-#### 2.2.2 上货
+##### 2.2.1.3 删除商家(`/delete`)
 
-#### 2.2.3 商品管理
+POST
+
+- 参数
+
+```json
+{
+	"ID": uint
+}
+```
+
+- 返回值
+
+```json
+{
+	"message": "success",
+	"data": {
+		"message": "删除成功"
+	}
+}
+```
+
+##### 2.2.1.4 更新商家(`/update`)
+
+POST
+
+- 参数
+
+```json
+{
+    "ID": uint, 
+    "Name": string, 
+    "Info": string
+}
+```
+
+- 返回值
+
+```json
+{
+"message": "success",
+    "data": {
+        "message": "更新成功", 
+        "id": uint, 
+        "name": string, 
+        "info": string, 
+        "register time": time.Time()
+    }
+}
+```
+
+#### 2.2.2 上货(`/product`)
+
+##### 2.2.2.1 增加商品(`/add`)
+
+POST 
+
+multipart / form-data
+
+- 参数
+
+```json
+{
+	"BusinessId": uint,
+    "Name": string,
+    "Info": string,
+    "Price": float64, 
+    "upload": image,
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "商品增加成功",
+        "id": uint,
+    }
+}
+```
+
+#### 2.2.3 商品管理(`/product`)
+
+##### 2.2.3.1 根据商家id查询商品列表(`/productList`)
+
+GET
+
+- 参数
+
+```json
+{
+    "BusinessId": uint,
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "读取商品列表成功",
+        "product_list": []Product
+    }
+}
+```
+
+##### 2.2.3.2 更新商品(`/update`)
+
+POST
+
+multipart / form-data
+
+- 参数
+
+```json
+{
+	"id": uint, 
+	"BusinessId": uint,
+    "Name": string,
+    "Info": string,
+    "Price": float64, 
+    "upload": image,
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "商品更新成功",
+        "id": uint,
+    }
+}
+```
+
+##### 2.2.3.3 下载商品图片(`/image/download/*path`)
+
+GET
+
+- 参数
+
+```json
+{
+    "path": string
+}
+```
+
+- 返回值
+
+```
+文件流
+```
+
+##### 2.2.3.4 根据商品英文名称查询商品(`/getInfoByEN`)
 
 #### 2.2.4 售货柜管理
 
