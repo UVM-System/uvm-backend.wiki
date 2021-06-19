@@ -198,7 +198,14 @@ POST
 - 返回值
 
 ```json
-{    "message": "success",    "data": {        "code": 1,        "message": "增加成功",        "id": uint    }}
+{    
+    "message": "success",
+    "data": {
+        "code": 1,
+        "message": "增加成功",
+        "id": uint
+    }
+}
 ```
 
 ##### 2.2.1.2 根据 Id 查询商家(`getById`)
@@ -222,7 +229,17 @@ GET
         "name": string,		
         "info": string,		
         "register time": time.Time,	
-        "product list": []Product
+        "productlist": [{
+            "id": uint,
+            "business_id": uint,
+            "name": string,
+            "english_name": string,
+            "image_url": string,
+            "info": string, 
+            "number": int, 
+            "price": float64,
+            "update_time": time.Time() 
+    }]
     }
 }
 ```
@@ -293,9 +310,10 @@ multipart / form-data
 {
 	"BusinessId": uint,
     "Name": string,
+    "EnglishName": string,
     "Info": string,
     "Price": float64, 
-    "upload": image,
+    "upload": []byte,
 }
 ```
 
@@ -332,7 +350,17 @@ GET
     "message": "success",
     "data": {
         "message": "读取商品列表成功",
-        "product_list": []Product
+        "product_list": [{
+            "id": uint,
+            "business_id": uint,
+            "name": string,
+            "english_name": string,
+            "image_url": string,
+            "info": string, 
+            "number": int, 
+            "price": float64,
+            "update_time": time.Time()          
+        }]
     }
 }
 ```
@@ -341,8 +369,6 @@ GET
 
 POST
 
-multipart / form-data
-
 - 参数
 
 ```json
@@ -350,9 +376,10 @@ multipart / form-data
 	"id": uint, 
 	"BusinessId": uint,
     "Name": string,
+    "EnglishName": string,
     "Info": string,
     "Price": float64, 
-    "upload": image,
+    "upload": []byte,
 }
 ```
 
@@ -368,7 +395,7 @@ multipart / form-data
 }
 ```
 
-##### 2.2.3.3 下载商品图片(`/image/download/*path`)
+##### 2.2.3.3 下载商品图片(`/image/download`)
 
 GET
 
@@ -376,14 +403,14 @@ GET
 
 ```json
 {
-    "path": string
+    "url": string
 }
 ```
 
 - 返回值
 
 ```
-文件流
+[]byte
 ```
 
 ##### 2.2.3.4 根据商品英文名称查询商品(`/getInfoByEN`)
@@ -391,8 +418,6 @@ GET
 GET
 
 - 参数
-
-query string
 
 ```json
 {
@@ -407,7 +432,17 @@ query string
     "message": "success",
     "data": {
         "message": "根据英文名查找商品成功",
-        "product": Product
+        "product":{
+            "id": uint,
+            "business_id": uint,
+            "name": string,
+            "english_name": string,
+            "image_url": string,
+            "info": string, 
+            "number": int, 
+            "price": float64,
+            "update_time": time.Time()             
+        }
     }
 }
 ```
