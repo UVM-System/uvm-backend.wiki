@@ -196,7 +196,7 @@ application/json
     "MachineId": uint,
     "Status": bool,
     "OrderNumber": string,
-    "ProductAndNumber": string(product|number|product|number...),
+    "ProductAndNumber": string(productId|number|price|name),
     "TotalPrice": float64
 }
 ```
@@ -215,6 +215,41 @@ application/json
 ```
 
 ##### 2.1.6.2 获取用户订单(`/orderList`)
+
+GET
+
+- 参数
+
+```
+{
+	"UserId": uint
+}
+```
+
+- 返回值
+
+```json
+{
+    "code": 1,
+    "data": {
+        "orders": [{
+            "id": uint,
+            "user_id": uint, 
+            "business_id": uint, 
+            "machine_id": uint,
+            "order_number": string,
+            "status": bool,
+            "order_content": string(productId|number|price|name),
+            "price": float64,
+            "created_time": time.Time
+        }],
+        "message": "获取用户订单列表成功"
+    },
+    "message": "success"
+}
+```
+
+
 
 #### 2.1.7 售货柜信息(`/machine`)
 
@@ -458,6 +493,79 @@ GET
 }
 ```
 
+#### 2.2.3 订单管理(`/order`)
+
+##### 2.2.3.1 获取某日期某状态的订单(`/orderList`)
+
+GET
+
+- 参数
+
+```json
+{
+    "BusinessId": uint,
+    "Date": string
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "获取指定日期及状态的商家订单列表成功",
+        "orders": [{
+            "id": uint,
+            "user_id": uint, 
+            "business_id": uint,
+            "machine_id": uint,
+            "order_number": string,
+            "status": bool, 
+            "order_content": json string,
+            "price": float64,
+            "number": int,
+            "created_time": time.Time
+        }],
+    }
+}
+```
+
+##### 2.2.3.2 订单详情(`/detail`)
+
+GET
+
+- 参数
+
+```json
+{
+    "OrderNumber": string
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "获取订单成功",
+        "order": {
+            "id": uint,
+            "user_id": uint, 
+            "business_id": uint,
+            "machine_id": uint,
+            "order_number": string,
+            "status": bool, 
+            "order_content": json string,
+            "price": float64,
+            "number": int,
+            "created_time": time.Time            
+        }
+    }
+}
+```
+
 #### 2.2.4 售货柜管理(`/machine`)
 
 ##### 2.2.4.1 添加售货柜(`/add`)
@@ -487,7 +595,123 @@ POST
 }
 ```
 
-#### 2.2.5 统计信息
+##### 2.2.4.2 获取商家售货柜列表(`\machineList`)
+
+GET
+
+- 参数
+
+```json
+{
+    "BusinessId": uint
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "售货柜列表查询成功",
+        "machines": [{
+            "id": uint,
+            "business_id": uint,
+            "location": string,
+            "model_id": uint,
+            "deployed_time": time.Time
+        }]
+    }
+}
+```
+
+##### 2.2.4.3 获取某售货柜商品列表(`\goodsList`)
+
+GET
+
+- 参数
+
+```json
+{
+"MachineId": uint
+}
+```
+
+- 返回值
+
+```json
+{
+"message":"success",
+"data": {
+    "goods_list": [{
+        "product_id": uint,
+        "name": string,
+        "info": string,
+        "number": int, 
+        "price": float64,
+        "image_url": string
+     }]
+}
+}
+```
+
+##### 2.2.4.4 获取某售货柜月销售信息(`\orderStatistics`)
+
+GET 
+
+- 参数
+
+```json
+{
+    "MachineId": uint
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "获取订单统计数据成功",
+        "order_statistics": [{
+        	"start_time": string,
+        	"order_count": int,
+        	"goods_count": int,
+            "income": flaot64
+    	}]
+    }
+}
+```
+
+##### 2.2.4.5 获取某售货柜销售月TOP10排行榜信息(`\monthlyRanking`)
+
+GET
+
+- 参数
+
+```json
+{
+    "MachineId": uint,
+    "Date": string
+}
+```
+
+- 返回值
+
+```json
+{
+    "message": "success",
+    "data": {
+        "message": "获取月份排行榜成功",
+        "rankings": [{
+            "name": string,
+            "english_name": string,
+            "sale": float64
+        }]
+    }
+}
+```
 
 ### 2.3 服务提供商
 
